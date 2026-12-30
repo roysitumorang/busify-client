@@ -1,0 +1,15 @@
+// Copy this file to config.js and change it for your server. config.js isn't in git.
+window.BUSIFY_CONFIG = Object.freeze({
+  // Where the busify API is, without a slash at the end. '' when a proxy serves both from one address (nginx.conf.example).
+  // Otherwise the API's CORS_ORIGINS must name the address of this app.
+  apiUrl: 'http://localhost:8080',
+
+  // The same as TIME_ZONE of the API. Every time on the screen is in this zone, wherever the computer is.
+  timeZone: 'Asia/Jakarta',
+
+  // Push notifications: the web config of your Firebase project, and its public VAPID key
+  // (Project settings, Cloud Messaging, Web Push certificates). null turns them off.
+  firebase: null,
+  // firebase: { apiKey: '…', projectId: '…', messagingSenderId: '…', appId: '…' },
+  vapidKey: '',
+});

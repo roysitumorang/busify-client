@@ -1,0 +1,98 @@
+/* What only a bus company has: the line of a route, the seats of a bus, the ticket. */
+
+/* the line of a route; the part a passenger rides is thick */
+.line { display: flex; margin: 0; padding: 0; list-style: none; }
+.line li { position: relative; flex: 1; min-width: 0; padding: 1.5rem .75rem 0 0; }
+.line li:last-child { flex: none; padding-right: 0; }
+.line li::before { content: ''; position: absolute; top: .4375rem; left: 0; width: 100%; height: 4px; background: var(--line); }
+.line li:last-child::before { display: none; }
+.line li::after { content: ''; position: absolute; top: 0; left: 0; width: 1.125rem; height: 1.125rem; border: 4px solid var(--line); border-radius: 50%; background: var(--paper); }
+.line .ride::before { background: var(--sign); }
+.line .ride::after, .line .off::after { border-color: var(--sign); }
+.line .city { display: block; font: 600 1.25rem/1.2 var(--board); }
+.line .skipped .city { color: var(--asphalt-soft); }
+.line small { display: block; color: var(--asphalt-soft); }
+.line .time { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* a phone is too narrow for three cities side by side */
+@media (max-width: 47.99rem) {
+  .line.long { display: block; }
+  .line.long li { padding: 0 0 1rem 2rem; }
+  .line.long li:last-child { padding-bottom: 0; }
+  .line.long li::before { top: .4375rem; left: .4375rem; width: 4px; height: 100%; }
+}
+
+/* departures: the board of a terminal */
+.departures { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.departure { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .75rem 1.5rem; align-items: center; padding: 1rem 1.25rem; background: var(--paper); border-left: 8px solid var(--sign); }
+.departure.stopped { border-left-color: var(--copy-pink); }
+.departure.waiting { border-left-color: var(--lane); }
+.departure .hour { font: 700 2.375rem/1 var(--board); font-variant-numeric: tabular-nums; }
+.departure .where { font: 600 1.5rem/1.15 var(--board); }
+.departure .where a { color: inherit; }
+.departure p { color: var(--asphalt-soft); }
+.departure .aside { display: grid; justify-items: end; gap: .375rem; text-align: right; }
+.price { font: 700 1.625rem/1 var(--board); font-variant-numeric: tabular-nums; }
+@media (max-width: 47.99rem) {
+  .departure { grid-template-columns: 1fr auto; padding: .875rem 1rem; }
+  .departure .hour { font-size: 2rem; }
+  .departure .body { grid-column: 1 / -1; grid-row: 2; }
+  .departure .aside { grid-column: 2; grid-row: 1; }
+}
+
+/* choosing seats: the bus from above, driving up */
+.seating { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 60rem) { .seating { grid-template-columns: auto minmax(0, 1fr); gap: 3rem; } }
+.bus { width: max-content; max-width: 100%; margin: 0 auto; padding: .75rem 1rem 1.25rem; border: 3px solid var(--asphalt); border-radius: 2.5rem 2.5rem .75rem .75rem; background: var(--paper); }
+.bus .front { display: flex; justify-content: space-between; margin-bottom: .75rem; padding: .375rem 1.25rem .625rem; border-bottom: 3px solid var(--asphalt); color: var(--asphalt-soft); }
+.bus .row { display: flex; justify-content: space-between; gap: 1.75rem; margin-bottom: .4375rem; }
+.bus .side { display: flex; gap: .4375rem; }
+.seat { position: relative; display: block; width: 2.875rem; height: 2.875rem; }
+.seat span { display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--sign); border-radius: 10px 10px 4px 4px; background: var(--paper); color: var(--sign-deep); font: 600 1.125rem/1 var(--board); }
+.seat input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.seat input:hover + span { background: var(--copy-green); }
+.seat input:checked + span { background: var(--sign); color: #fff; }
+.seat input:focus-visible + span { outline: 3px solid var(--lane); outline-offset: 2px; }
+.seat input:disabled { cursor: not-allowed; }
+.seat input:disabled + span { border-color: transparent; background: #d3dbd7; color: #63736c; }
+.seat.missing { visibility: hidden; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; margin-top: .75rem; color: var(--asphalt-soft); }
+.legend span::before { content: ''; display: inline-block; width: .875rem; height: .875rem; margin-right: .375rem; border: 2px solid var(--sign); border-radius: 4px 4px 2px 2px; vertical-align: -2px; background: var(--paper); }
+.legend .chosen::before { background: var(--sign); }
+.legend .sold::before { border-color: transparent; background: #d3dbd7; }
+.passengers { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.passengers li { display: grid; grid-template-columns: 3rem 1fr; gap: .75rem; align-items: end; }
+.passengers .seat-number { font: 700 1.75rem/2.75rem var(--board); }
+.total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 2px solid var(--asphalt); }
+
+/* the ticket; its paper is the colour of the copy */
+.ticket { display: grid; background: var(--paper); }
+.ticket.held { background: var(--copy-yellow); }
+.ticket.cancelled, .ticket.expired { background: var(--copy-pink); }
+.ticket .stub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1.25rem 1.5rem; }
+.ticket .status { background: #ffffffb3; }
+.ticket .code { font: 700 3rem/1 var(--board); letter-spacing: .04em; }
+.ticket .journey { display: grid; gap: 1.25rem; padding: 1.5rem; border-top: 3px dotted var(--asphalt-soft); }
+.ticket .line li::after { background: var(--paper); }
+.ticket.held .line li::before, .ticket.held .line li::after { border-color: #b49b45; }
+.ticket.held .line li:not(.ride)::before { background: #d5bf72; }
+.ticket.held .line .ride::after, .ticket.held .line .off::after { border-color: var(--sign); }
+.ticket .seats { display: grid; margin: 0; padding: 0; list-style: none; }
+.ticket .seats li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: .75rem; align-items: baseline; padding: .5rem 0; border-top: 1px solid #16241f33; }
+.ticket .seats b { font: 700 1.5rem/1 var(--board); }
+@media (max-width: 47.99rem) {
+  .ticket .stub, .ticket .journey { padding: 1rem; }
+  .ticket .code { font-size: 2.5rem; }
+}
+@media print { .ticket { border: 1px solid #000; break-inside: avoid; } }
+
+.pay { display: grid; gap: 1rem; padding: 1.25rem 1.5rem; background: var(--paper); border-left: 8px solid var(--lane); }
+.pay .amount { font: 700 2.25rem/1 var(--board); }
+.online { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.qr { width: 15rem; height: 15rem; background: #fff; }
+.account-number { font: 700 2rem/1.2 var(--board); letter-spacing: .06em; overflow-wrap: anywhere; user-select: all; }
+
+/* how full something is */
+.bar { display: block; width: 100%; max-width: 12rem; height: .625rem; appearance: none; border: 0; background: var(--line); }
+.bar::-webkit-progress-bar { background: var(--line); }
+.bar::-webkit-progress-value { background: var(--sign); }
+.bar::-moz-progress-bar { background: var(--sign); }

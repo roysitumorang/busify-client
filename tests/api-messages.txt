@@ -1,0 +1,134 @@
+Budi Santoso has no valid B1 Umum or B2 Umum licence on 2027-06-04
+Budi Santoso isn't employed on 2027-06-04
+Budi Santoso isn't employed on the days of the trip
+a bus type with this name already exists
+a bus with this chassis number already exists
+a bus with this engine number already exists
+a bus with this fleet number already exists
+a bus with this registration number already exists
+a city with this name already exists in the province
+a fare for this journey already exists in that period
+a passenger of this booking is already on board
+a position with this name already exists
+a province with this name already exists
+a route may stop at a terminal only once
+a route still stops at the terminal
+a route with this code already exists
+a seat was just taken, please choose another one
+a shift with this name already exists
+a spare part with this sku already exists
+a terminal with this name already exists in the city
+a work order that is planned can't become completed
+already exists
+an employee may be in the crew only once
+an employee with this national id number already exists
+an employee with this number already exists
+attendance not found
+booking not found
+bus document not found
+bus not found
+bus type not found
+city not found
+contact_email: must be an email address
+email not found
+emails aren't set up
+employee not found
+ends_on: is required for a fixed_term contract
+fare not found
+interval_km: is required, or interval_days, or both
+leave not found
+name: must be at most 100 characters
+not enough stock
+not enough stock of Filter oli: 4 pcs left
+notification not found
+online payments aren't set up
+only 3 days of annual leave are left in 2027
+only HR can cancel a leave that is approved
+parts can be used only while the work order is in progress
+password: must be 8 to 100 characters
+payment request not found
+payroll not found
+position not found
+province not found
+quantity: must be a whole number from 1 to 10000
+reference: is required for a bank_transfer
+refers to a record that doesn't exist
+route not found
+service schedule not found
+shift not found
+spare part not found
+starts_on: must be a date such as 2026-12-31
+terminal not found
+the amount must be 120000
+the amount must be exactly 120000
+the booking has expired and the journey isn't on sale any more
+the booking has expired, please book again
+the booking has no email address
+the booking is already paid
+the booking is already paid or refunded
+the booking isn't paid, it is held
+the bus already has a service schedule with this name
+the bus has already left
+the bus has another trip or a work order at that time
+the bus has no seat 9Z
+the bus has no valid stnk, kir on 2027-06-04
+the bus is retired
+the bus is still in the workshop
+the bus or someone of the crew hasn't arrived from another trip
+the bus still has a trip or a work order planned
+the bus type still has buses
+the city still has terminals
+the current password is wrong
+the departure must be in the future
+the employee already has a contract in that period
+the employee already has a salary component with this name
+the employee already has a shift on that date
+the employee has a contract that starts after the last working day
+the employee has a trip or a leave after the last working day
+the employee has another trip or a leave at that time
+the employee still has a trip or a leave planned
+the fare starts on 2027-06-04, after that date
+the job type can't change while the position has employees
+the month hasn't started yet
+the new bus must be a Eksekutif 2-2 too, because seats are already on sale
+the odometer already shows 120000 km
+the payment gateway doesn't answer, please try again
+the payment gateway refused: not enabled
+the payment needs no refund, it is paid
+the payroll is already approved
+the payroll of this month already exists
+the planned time is over, please reschedule the work order first
+the position still has employees
+the province still has cities
+the route has no stop 4
+the route still has trips to finish
+the seat plan can't change once the bus type has trips, make a new bus type instead
+the service schedule belongs to another bus
+the spare part still has stock
+the stops can't change once the route has fares or trips, make a new route instead
+the ticket is boarded, not paid
+the trip is already departed
+the trip isn't boarding, it is scheduled
+the work order is already completed
+there is no such contract, or it starts after that date
+there is no such day on the roster, or it was clocked in already
+this employee already has an account
+this journey has no fare yet
+this journey isn't on sale any more
+this payment has no page to send
+ticket not found
+to_stop must be after from_stop
+too little time is left to pay online, please book again
+trip not found
+user not found
+username is already in use
+username: must be 3 to 50 letters, digits, dots, dashes or underscores
+work order not found
+you already clocked in
+you can't change your own role
+you can't decide on your own leave
+you can't delete your own account
+you have no shift today
+you haven't clocked in
+your account isn't linked to an employee
+your role may not do this

@@ -1,0 +1,56 @@
+/* The menu, the top bar on a phone, and signing in. */
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: .5rem; top: .5rem; z-index: 5; padding: .5rem 1rem; background: var(--lane); color: var(--asphalt); }
+
+.brand { font: 700 1.75rem/1 var(--board); color: #fff; text-decoration: none; }
+
+.menu { background: var(--sign-deep); color: #fff; }
+.menu > .brand { display: block; padding: 1.25rem 1.25rem 1rem 1.5625rem; }
+.menu section { padding: .5rem 0; }
+.menu h2 { padding: .25rem 1.25rem .25rem 1.5625rem; font: 400 .875rem/1.4 var(--body); color: #a9cdbf; }
+.menu a:not(.brand), .menu button {
+  display: block; width: 100%; padding: .4375rem 1.25rem; border: 0; border-left: 5px solid transparent;
+  background: none; color: #fff; text-align: left; text-decoration: none; cursor: pointer;
+}
+.menu a:not(.brand):hover, .menu button:hover { background: #ffffff1a; }
+.menu a[aria-current=page]:not(.brand) { border-left-color: var(--lane); background: #ffffff24; font-weight: 600; }
+.menu .me { margin-top: .5rem; border-top: 1px solid #ffffff40; }
+.menu small { display: block; font-weight: 400; color: #a9cdbf; }
+.badge { display: inline-block; min-width: 1.5em; padding: 0 .4em; border-radius: 1em; background: var(--lane); color: var(--asphalt); font: 600 .875rem/1.6 var(--body); text-align: center; }
+
+main:focus { outline: none; box-shadow: none; }
+.page { display: grid; gap: 1.5rem; max-width: 76rem; padding: 2rem; }
+.page > * { min-width: 0; }
+
+@media (min-width: 60rem) {
+  #app:has(.menu) { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+  .top { display: none; }
+  .menu { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+
+@media (max-width: 59.99rem) {
+  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; background: var(--sign-deep); }
+  .top .brand { flex: 1; font-size: 1.5rem; text-align: center; }
+  .menu-button, .bell { min-height: 2.75rem; padding: .5rem 0; border: 0; background: none; color: #fff; line-height: 1.75rem; text-decoration: none; cursor: pointer; }
+  .menu > .brand { display: none; }
+  .menu { display: none; padding-bottom: 2rem; }
+  .menu-open .menu { display: block; min-height: calc(100vh - 3.75rem); }
+  .menu-open main { display: none; }
+  .menu a:not(.brand), .menu button { padding-block: .625rem; }
+  .page { gap: 1.25rem; padding: 1.25rem 1rem 3rem; }
+}
+
+/* signing in: the board on the front of a bus */
+.sign-in { display: grid; min-height: 100vh; background: var(--sign-deep); }
+.sign-in .board { align-self: end; padding: 2rem clamp(1.5rem, 6vw, 5rem); color: #fff; }
+.sign-in .board h1 { font-size: clamp(3.5rem, 11vw, 8.5rem); line-height: .9; }
+.sign-in .board p { margin-top: .75rem; font-size: 1.1875rem; }
+.sign-in form { display: grid; align-content: start; gap: 1.25rem; padding: 2rem clamp(1.5rem, 6vw, 5rem) 3rem; border-top: 10px solid var(--lane); background: var(--paper); }
+.sign-in form > * { max-width: 24rem; }
+.sign-in .fields { grid-template-columns: 1fr; }
+@media (min-width: 60rem) {
+  .sign-in { grid-template-columns: 1.35fr 1fr; }
+  .sign-in form { align-content: center; border-top: 0; border-left: 10px solid var(--lane); }
+  .sign-in .board { padding-bottom: 4rem; }
+}

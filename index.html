@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only our own files run, so text that someone typed never can. connect-src lists where the API may be. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https: http://localhost:*; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#064a39">
+  <title>Busify</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/parts.css">
+  <link rel="stylesheet" href="css/ticketing.css">
+</head>
+<body>
+  <div id="app"><p class="starting">Memuat Busify…</p></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <noscript>Busify memerlukan JavaScript. Aktifkan JavaScript di browser ini, lalu muat ulang.</noscript>
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
