@@ -1,0 +1,77 @@
+/* Colours, type and plain elements. The green is that of Indonesian road signs; the yellow and pink are the carbon
+   copies of a paper ticket, and mean the same everywhere: yellow still waits for something, pink was called off. */
+
+@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url('../vendor/fonts/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url('../vendor/fonts/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url('../vendor/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('../vendor/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --asphalt: #16241f;
+  --asphalt-soft: #4d5f58;
+  --sign: #00664b;
+  --sign-deep: #064a39;
+  --ground: #e9efec;
+  --paper: #ffffff;
+  --line: #c3d0ca;
+  --lane: #f2c230;
+  --copy-yellow: #fbe7a1;
+  --copy-pink: #f6cdd2;
+  --copy-green: #cfe8dd;
+  --alert: #ae2012;
+
+  --body: 'Barlow', system-ui, sans-serif;
+  --board: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+
+  accent-color: var(--sign);
+  color: var(--asphalt);
+  background: var(--ground);
+  font: 400 1rem/1.5 var(--body);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--board); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: 2.125rem; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.1875rem; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+a { color: var(--sign); text-underline-offset: .18em; }
+small { font-size: .875rem; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--lane); outline-offset: 2px; box-shadow: 0 0 0 2px var(--asphalt); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: .375rem 1rem;
+  border: 1px solid var(--asphalt-soft); border-radius: 4px;
+  background: var(--paper); color: var(--asphalt);
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.button:hover { border-color: var(--asphalt); background: var(--ground); }
+.button.primary { border-color: var(--sign); background: var(--sign); color: #fff; }
+.button.primary:hover { border-color: var(--sign-deep); background: var(--sign-deep); }
+.button.danger { border-color: var(--alert); color: var(--alert); }
+.button.danger:hover { background: var(--alert); color: #fff; }
+.button:disabled { opacity: .5; cursor: default; }
+.text-button { min-height: 2rem; padding: 0; border: 0; background: none; color: var(--sign); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.text-button.danger { color: var(--alert); }
+
+input, select, textarea {
+  width: 100%; min-height: 2.75rem; padding: .375rem .625rem;
+  border: 1px solid var(--asphalt-soft); border-radius: 4px; background: var(--paper);
+}
+input[type=checkbox], input[type=radio] { width: 1.125rem; min-height: 1.125rem; margin: 0; }
+select { appearance: none; padding-right: 2rem;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316241f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .75rem center; }
+
+.starting, .loading { padding: 2rem 0; color: var(--asphalt-soft); }
+.starting { padding: 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: open .14s ease-out; }
+  @keyframes open { from { transform: translateY(8px); opacity: .4; } }
+}

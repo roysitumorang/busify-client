@@ -1,0 +1,10 @@
+{
+  "name": "Busify",
+  "short_name": "Busify",
+  "lang": "id",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9efec",
+  "theme_color": "#064a39",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

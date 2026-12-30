@@ -1,0 +1,76 @@
+/* What every page is built from: page head, table, facts, status, form, dialog, message. */
+
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.5rem; }
+.page-head .back { flex-basis: 100%; }
+.page-title { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .875rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.intro { color: var(--asphalt-soft); }
+.section { display: grid; gap: .875rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.tasks { margin: 0; padding: 0; list-style: none; }
+.tasks li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.columns { display: grid; gap: 1.5rem 2.5rem; }
+@media (min-width: 72rem) { .columns { grid-template-columns: 1fr 1fr; } }
+
+.status { display: inline-block; padding: 0 .5rem; font-weight: 600; font-size: .9375rem; white-space: nowrap; background: #dbe3df; }
+.status.waiting { background: var(--copy-yellow); }
+.status.good { background: var(--copy-green); color: var(--sign-deep); }
+.status.stopped { background: var(--copy-pink); }
+.status.alert { background: var(--alert); color: #fff; }
+
+.empty { padding: 1.5rem; border: 1px dashed var(--asphalt-soft); max-width: none; }
+
+.table { width: 100%; border-collapse: collapse; background: var(--paper); font-variant-numeric: tabular-nums; }
+.table th { padding: .625rem .875rem; border-bottom: 2px solid var(--sign-deep); font-weight: 600; text-align: left; vertical-align: bottom; }
+.table td { padding: .625rem .875rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table .end { text-align: right; }
+.table td small { display: block; color: var(--asphalt-soft); }
+.table .row-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: flex-end; }
+.table .strong { font-weight: 600; }
+
+@media (max-width: 47.99rem) {
+  .table, .table tbody, .table tr, .table td { display: block; }
+  .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .table { background: none; }
+  .table tr { margin-bottom: .75rem; padding: .625rem .875rem; background: var(--paper); border-left: 4px solid var(--sign); }
+  .table td, .table .end { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border: 0; text-align: right; }
+  .table td::before { content: attr(data-label); flex: none; color: var(--asphalt-soft); text-align: left; }
+  .table td:first-child { display: block; padding-bottom: .375rem; font-weight: 600; text-align: left; }
+  .table td:first-child::before, .table td[data-label=""]::before { content: none; }
+  .table td:has(> div:empty) { display: none; }
+}
+
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-top: 1rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .875rem 1.5rem; margin: 0; }
+.facts dt { color: var(--asphalt-soft); font-size: .9375rem; }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; align-items: start; }
+.field { display: grid; gap: .25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label, .field legend { padding: 0; font-weight: 600; }
+.optional, .hint { color: var(--asphalt-soft); font-weight: 400; font-size: .9375rem; }
+.checks { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.checks label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; font-weight: 400; }
+.filters .fields { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+.problem { max-width: none; color: var(--alert); font-weight: 600; }
+.problem:empty { display: none; }
+
+dialog { width: min(40rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); padding: 1.5rem; overflow-y: auto; border: 0; border-top: 8px solid var(--lane); color: inherit; background: var(--paper); }
+dialog::backdrop { background: #0a1c16a6; }
+dialog, dialog form { gap: 1.125rem; }
+dialog[open], dialog form { display: grid; }
+.dialog-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+
+#toasts { position: fixed; inset: auto 1rem 1rem; z-index: 10; display: grid; justify-items: center; gap: .5rem; pointer-events: none; }
+.toast { max-width: 36rem; padding: .75rem 1.125rem; background: var(--asphalt); color: #fff; font-weight: 600; pointer-events: auto; }
+.toast a { color: inherit; }
+.toast.error { background: var(--alert); }
+
+@media print {
+  .top, .menu, .buttons, .back, #toasts, .no-print { display: none !important; }
+  :root { background: none; }
+  #app:has(.menu) { display: block; }
+  .page { padding: 0; }
+}
