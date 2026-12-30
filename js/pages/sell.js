@@ -1,6 +1,6 @@
 // Selling a ticket: first the journey, then the seats and passengers. Paying is on the page of the booking.
 
-import { api, toQuery } from '../api.js';
+import { api, onlyLatest, toQuery } from '../api.js';
 import { count, longDay, minutes, rupiah, time, today } from '../format.js';
 import { formFields, onSubmit, readForm } from '../forms.js';
 import { html, render } from '../html.js';
@@ -25,6 +25,7 @@ export async function searchPage(view, { query }) {
     <div class="section" aria-live="polite"></div>`);
   const form = view.querySelector('form');
   const results = view.querySelector('.section');
+  const ask = onlyLatest();
 
   async function search() {
     const input = readForm(form, fields);
@@ -33,7 +34,9 @@ export async function searchPage(view, { query }) {
       render(results, html`<p class="empty">Pilih kota asal dan tujuan untuk melihat keberangkatan.</p>`);
       return;
     }
-    const journeys = await api.get('/v1/trips/search', input);
+    render(results, html`<p class="loading">Mencari…</p>`);
+    const journeys = await ask(api.get('/v1/trips/search', input));
+    if (!journeys) return;
     render(results, journeys.length === 0
       ? html`<p class="empty">Tidak ada perjalanan yang bisa dijual pada tanggal ini. Coba tanggal lain.</p>`
       : html`<ul class="departures">${journeys.map(journeyItem)}</ul>`);

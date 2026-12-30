@@ -51,6 +51,25 @@ export function toQuery(params = {}) {
   return parts.length ? `?${parts.join('&')}` : '';
 }
 
+/**
+ * For filters: when someone changes them quickly, an older question can be answered last. Only the last one counts.
+ *   const ask = onlyLatest();
+ *   const answer = await ask(api.get(…));   // null when something newer was asked meanwhile
+ */
+export function onlyLatest() {
+  let latest = 0;
+  return async (question) => {
+    const turn = ++latest;
+    try {
+      const answer = await question;
+      return turn === latest ? answer : null;
+    } catch (error) {
+      if (turn === latest) throw error;
+      return null;
+    }
+  };
+}
+
 export const api = {
   get: (path, params) => call('GET', path + toQuery(params)),
   post: (path, body = {}) => call('POST', path, body),

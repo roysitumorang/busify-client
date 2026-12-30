@@ -1,6 +1,6 @@
 // Sales, occupancy and costs of the buses, for a period.
 
-import { api } from '../api.js';
+import { api, onlyLatest } from '../api.js';
 import { count, date, rupiah, thisMonth } from '../format.js';
 import { formFields, readForm } from '../forms.js';
 import { html, render } from '../html.js';
@@ -22,16 +22,19 @@ export default async function reportsPage(view, { query }) {
     <div class="page-reports section" aria-live="polite"></div>`);
   const form = view.querySelector('form');
   const reports = view.querySelector('.page-reports');
+  const ask = onlyLatest();
 
   async function load() {
     const period = readForm(form, FIELDS);
     if (!period.from || !period.until) return;
     replaceQuery(period);
-    const [sales, occupancy, costs] = await Promise.all([
+    const answers = await ask(Promise.all([
       hasRole('ticketing') ? api.get('/v1/reports/sales', period) : null,
       hasRole('ticketing') ? api.get('/v1/reports/occupancy', period) : null,
       hasRole('mechanic') ? api.get('/v1/reports/bus_costs', period) : null,
-    ]);
+    ]));
+    if (!answers) return;
+    const [sales, occupancy, costs] = answers;
     render(reports, html`${sales && salesReport(sales)}${occupancy && occupancyReport(occupancy)}${costs && costReport(costs)}`);
   }
 

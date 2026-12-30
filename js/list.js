@@ -1,6 +1,6 @@
 // A page with a list: filters, a table and pages. The filters are kept in the address, so "back" finds them again.
 
-import { api } from './api.js';
+import { api, onlyLatest } from './api.js';
 import { count } from './format.js';
 import { formFields, readForm } from './forms.js';
 import { html, render } from './html.js';
@@ -22,6 +22,7 @@ export async function listPage(view, query, options) {
   const { path, params, keep, filters = [], columns, empty, actions = {} } = options;
   let page = Number(query.page) || 1;
   let rows = [];
+  const ask = onlyLatest();
   render(view, html`
     ${pageHead(options)}
     ${options.intro && html`<p class="intro">${options.intro}</p>`}
@@ -34,7 +35,8 @@ export async function listPage(view, query, options) {
   async function reload() {
     const chosen = form ? readForm(form, fields) : {};
     replaceQuery({ ...keep, ...chosen, page: page > 1 ? page : null });
-    const answer = await api.get(path, { ...params, ...chosen, page, limit: 20 });
+    const answer = await ask(api.get(path, { ...params, ...chosen, page, limit: 20 }));
+    if (!answer) return;
     // some routes answer a plain list, without pages
     rows = Array.isArray(answer) ? answer : answer.rows;
     render(list, html`${table({ columns, rows, empty })}${answer.pages > 1 && pager(answer)}`);
