@@ -3,11 +3,21 @@ on:
   push:
     branches: [main, dev]
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # not actions/checkout@v4: this repository has SHA-256 commit ids, and that fails to fetch them
+      - name: Fetch the code
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch --quiet --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout --quiet FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 22
