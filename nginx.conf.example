@@ -1,0 +1,30 @@
+# Serves the web client and the busify API from one address, so CORS_ORIGINS isn't needed.
+# In config.js: apiUrl: ''
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name busify.example.com;
+    ssl_certificate     /etc/letsencrypt/live/busify.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/busify.example.com/privkey.pem;
+
+    root /srv/busify-client;
+    index index.html;
+
+    gzip on;
+    gzip_types text/css text/javascript application/javascript application/json image/svg+xml application/manifest+json;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+    # the browser asks each time whether a file changed; the answer is short when it didn't
+    add_header Cache-Control no-cache always;
+
+    location /v1/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+
+    # only what the browser needs
+    location ~ ^/(\.git|tests|node_modules)(/|$) { return 404; }
+    location ~ ^/(README\.md|package\.json|nginx\.conf\.example|config\.js\.example)$ { return 404; }
+}
